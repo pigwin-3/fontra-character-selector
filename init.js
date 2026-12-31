@@ -34,6 +34,7 @@ function addToReferenceFont(editor, fontra) {
   }
   const selector = new CharacterSelector(editor, fontra, {
     identifier: "reference-font",
+    closed: true,
     // A reference font is looked up by character, not by glyph name
     onlyCharacters: true,
     onPick: (glyph) => {

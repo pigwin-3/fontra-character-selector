@@ -8,7 +8,8 @@ It is in two panels of the left sidebar:
 
 - **Text Entry**: a click puts the character in the text, at the cursor. If a
   glyph is selected on the canvas, it goes after that glyph.
-- **Reference Font**: a click makes it the custom character.
+- **Reference Font**: a click makes it the custom character. It starts closed here;
+  click **Character selector** to open it.
 
 ## Search
 
@@ -41,3 +42,7 @@ node --test
 
 The plugin follows Fontra's display language (English and Norwegian; add a file to
 `lang` for another one).
+
+## License
+
+[GNU General Public License v3](LICENSE), like Fontra itself.

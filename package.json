@@ -1,1 +1,6 @@
-{ "name": "fontra-character-selector", "private": true, "type": "module" }
+{
+  "name": "fontra-character-selector",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module"
+}

@@ -37,7 +37,7 @@ const STYLES = `
     opacity: 50%;
   }
 
-  [hidden] {
+  .nothing-found[hidden] {
     display: none;
   }
 `;
@@ -45,6 +45,7 @@ const STYLES = `
 export class CharacterSelector {
   // options:
   //   identifier: to remember whether it is open
+  //   closed: start closed, until the user opens it
   //   onPick(glyph): called with { glyphName, codePoints }
   //   onlyCharacters: leave out glyphs without a character
   //   getCurrentCharacter(): the character to show as selected
@@ -55,9 +56,11 @@ export class CharacterSelector {
     this.fontController = editor.fontController;
     this.sceneSettingsController = editor.sceneSettingsController;
     this.search = new GlyphSearch(fontra.core);
-    this.storageKey = `character-selector.${options.identifier}.closed`;
+    this.storageKey = `character-selector.${options.identifier}.open`;
     this.isVisible = false;
     this.needsUpdate = true;
+
+    const storedOpen = localStorage.getItem(this.storageKey);
 
     this.content = document.createElement("div");
     this.content.className = "selector";
@@ -68,16 +71,12 @@ export class CharacterSelector {
       {
         id: "character-selector",
         label: translate("character-selector.title"),
-        open: !localStorage.getItem(this.storageKey),
+        open: storedOpen === null ? !options.closed : storedOpen === "true",
         content: this.content,
       },
     ];
     this.element.onItemOpenClose = (item, isOpen) => {
-      if (isOpen) {
-        localStorage.removeItem(this.storageKey);
-      } else {
-        localStorage.setItem(this.storageKey, "true");
-      }
+      localStorage.setItem(this.storageKey, String(isOpen));
     };
 
     // Do nothing until it is seen, to not slow down the start of the editor

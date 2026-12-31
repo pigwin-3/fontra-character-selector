@@ -1,7 +1,7 @@
 {
   "name": "Character selector",
   "author": "pigwin-3",
-  "homepage": "http://plugins.fontra.pigwin.eu/",
+  "homepage": "https://plugins.fontra.pigwin.eu/plugins/character-selector",
   "description": "Search and insert characters right in the Text Entry and Reference Font panels, with the glyph sets of the project",
   "minimum-fontra-version": "2026.12.0",
   "made-with-ai-assistance": true,
